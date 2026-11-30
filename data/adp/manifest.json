@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-28T18:37:00.858367+00:00",
+  "updated_at": "2026-11-30T22:04:55.187633+00:00",
   "shards": [
     {
       "season": 2019,
@@ -160,23 +160,23 @@
       "season": 2026,
       "league_format": "dynasty",
       "path": "data/adp/2026-dynasty.json.gz",
-      "rows": 214939,
-      "players": 1073,
-      "drafts": 8222,
+      "rows": 217926,
+      "players": 1094,
+      "drafts": 8272,
       "start_date": "2025-12-31",
-      "end_date": "2026-11-22",
-      "bytes": 6204833
+      "end_date": "2026-11-28",
+      "bytes": 6306738
     },
     {
       "season": 2026,
       "league_format": "redraft",
       "path": "data/adp/2026-redraft.json.gz",
-      "rows": 398256,
-      "players": 1141,
+      "rows": 401570,
+      "players": 1142,
       "drafts": 20484,
       "start_date": "2025-12-01",
       "end_date": "2026-11-28",
-      "bytes": 10548379
+      "bytes": 10663979
     }
   ]
 }
