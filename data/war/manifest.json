@@ -84,7 +84,7 @@
     ]
   },
   "version": 1,
-  "updated_at": "2026-12-01T22:40:17.290846+00:00",
+  "updated_at": "2026-12-01T22:44:07.386028+00:00",
   "historical_adp": {
     "path": "data/war/historical_adp.json.gz",
     "source": "data/historical_adp.csv",
@@ -107,7 +107,7 @@
   "current_ros_rankings": {
     "path": "data/war/current_ros_rankings.json.gz",
     "source": "data/current_ros_rankings.csv",
-    "rows": 277,
-    "bytes": 4543
+    "rows": 274,
+    "bytes": 4507
   }
 }
