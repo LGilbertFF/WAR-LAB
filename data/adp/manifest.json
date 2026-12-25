@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T16:45:44.476805+00:00",
+  "updated_at": "2026-12-25T17:45:37.962276+00:00",
   "shards": [
     {
       "season": 2019,
@@ -171,12 +171,12 @@
       "season": 2026,
       "league_format": "redraft",
       "path": "data/adp/2026-redraft.json.gz",
-      "rows": 401470,
-      "players": 1155,
-      "drafts": 20955,
+      "rows": 398338,
+      "players": 1156,
+      "drafts": 21185,
       "start_date": "2025-12-01",
-      "end_date": "2026-12-17",
-      "bytes": 10633244
+      "end_date": "2026-12-24",
+      "bytes": 10527036
     }
   ]
 }
