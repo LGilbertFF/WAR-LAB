@@ -84,7 +84,7 @@
     ]
   },
   "version": 1,
-  "updated_at": "2026-12-27T20:40:47.595457+00:00",
+  "updated_at": "2026-12-28T01:07:34.384792+00:00",
   "historical_adp": {
     "path": "data/war/historical_adp.json.gz",
     "source": "data/historical_adp.csv",
