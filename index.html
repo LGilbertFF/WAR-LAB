@@ -624,10 +624,13 @@
           </div>
           <div class="historical-season-export">
             <label>
-              Season WAR data
+              First season
               <select id="historicalExportSeason"></select>
             </label>
-            <button id="exportHistoricalSeasonWar" type="button">Download season WAR CSV</button>
+            <label>Last season
+              <select id="historicalExportEnd"></select>
+            </label>
+            <button id="exportHistoricalSeasonWar" type="button" disabled>Download player WAR CSV</button>
           </div>
         </section>
         <section class="historical-panel">
@@ -961,8 +964,8 @@
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script>
-      window.WAR_LAB_BUILD = "in-season-ros-current-pace-20261017a";
+      window.WAR_LAB_BUILD = "historical-range-20261229";
     </script>
-    <script src="app.js?v=in-season-ros-current-pace-20261017a"></script>
+    <script src="app.js?v=historical-range-20261229"></script>
   </body>
 </html>

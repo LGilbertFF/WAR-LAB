@@ -4550,6 +4550,7 @@ function historicalRankCurveData() {
 }
 
 function renderHistoricalRankCurve() {
+  updateSeasonExportControls();
   const chart = el("historicalRankCurveChart");
   const body = el("historicalRankCurveBody");
   if (!chart || !body) return;
@@ -8358,10 +8359,21 @@ function exportHistoricalRankCurve() {
   downloadCsv(`historical-rank-curve-${selected.toLowerCase()}-top-${cutoff}-${start}-${end}.csv`, columns, rows);
 }
 
-function historicalSeasonExportRows(season) {
+function updateSeasonExportControls() {
+  const first = el("historicalExportSeason");
+  const last = el("historicalExportEnd");
+  const years = [...new Set((state.historicalModel?.playerRows || []).map(row => row.Year))]
+    .sort((a, b) => a - b);
+  el("exportHistoricalSeasonWar").disabled = !years.length;
+  if (!years.length) return;
+  selectOptions(first.id, years, first.value || years[0]);
+  selectOptions(last.id, years, years.includes(Number(last.value)) ? last.value : years[years.length - 1]);
+}
+
+function historicalSeasonExportRows(start, end = start) {
   const rows = (state.historicalModel?.playerRows || [])
-    .filter((row) => row.Year === season)
-    .sort((a, b) => (["QB", "RB", "WR", "TE"].indexOf(a.Pos) - ["QB", "RB", "WR", "TE"].indexOf(b.Pos)) || a.Rank - b.Rank);
+    .filter((row) => row.Year >= start && row.Year <= end)
+    .sort((a, b) => a.Year - b.Year || (["QB", "RB", "WR", "TE"].indexOf(a.Pos) - ["QB", "RB", "WR", "TE"].indexOf(b.Pos)) || a.Rank - b.Rank);
   const weekNumbers = Array.from({ length: weekLimit() }, (_, index) => index + 1);
   return rows.map((row) => {
     const weekMap = new Map((row.Weeks || []).map((week) => [week.Week, week]));
@@ -8394,14 +8406,17 @@ function historicalSeasonExportRows(season) {
 }
 
 function exportHistoricalSeasonWar() {
-  const season = number(el("historicalExportSeason")?.value, null);
-  if (season === null) return;
+  const [start, end] = ["historicalExportSeason", "historicalExportEnd"]
+    .map(id => Number(el(id).value)).sort((a, b) => a - b);
+  const rows = historicalSeasonExportRows(start, end);
+  if (!rows.length) return;
+  const season = start === end ? start : `${start}-${end}`;
   const weekColumns = Array.from({ length: weekLimit() }, (_, index) => {
     const week = index + 1;
     return [`W${week} FPTS`, `W${week} WAR`, `W${week} Flex WAR`, `W${week} SuperFlex WAR`];
   }).flat();
   const columns = ["Year", "Rank", "Player", "Team", "Pos", "FPTS", "FPTS/G", "Games", "WAR", "WAR/G", "Flex WAR", "SuperFlex WAR", "Played WAR", "Played Flex WAR", "Played SuperFlex WAR", ...weekColumns];
-  downloadCsv(`historical-war-player-seasons-${season}.csv`, columns, historicalSeasonExportRows(season));
+  downloadCsv(`historical-war-player-seasons-${season}.csv`, columns, rows);
 }
 
 function exportResults() {
@@ -8639,11 +8654,6 @@ function initControls() {
   }
   if (el("historicalPlotEnd")) {
     el("historicalPlotEnd").innerHTML = years
-      .map((year) => `<option value="${year}" ${year === 2025 ? "selected" : ""}>${year}</option>`)
-      .join("");
-  }
-  if (el("historicalExportSeason")) {
-    el("historicalExportSeason").innerHTML = years
       .map((year) => `<option value="${year}" ${year === 2025 ? "selected" : ""}>${year}</option>`)
       .join("");
   }
